@@ -102,8 +102,7 @@ The SAM2 service can run on either a GPU or a CPU. The device is selected automa
 ```json
 "runtime": {
   "podType": "regular-s",
-  "concurrency": 10,
-  ...
+  "concurrency": 10
 }
 ```
 
