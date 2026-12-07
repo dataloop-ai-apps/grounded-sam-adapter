@@ -171,22 +171,22 @@ class Runner(su_dl.BaseServiceRunner):
 
     @staticmethod
     def get_gpu_memory():
-        if not torch.cuda.is_available():
-            return [], [], []
-        try:
-            command = "nvidia-smi --query-gpu=memory.free --format=csv"
-            info = subprocess.check_output(command.split()).decode('ascii').split('\n')[:-1][1:]
-            free = [int(x.split()[0]) for i, x in enumerate(info)]
-            command = "nvidia-smi --query-gpu=memory.total --format=csv"
-            info = subprocess.check_output(command.split()).decode('ascii').split('\n')[:-1][1:]
-            total = [int(x.split()[0]) for i, x in enumerate(info)]
-            command = "nvidia-smi --query-gpu=memory.used --format=csv"
-            info = subprocess.check_output(command.split()).decode('ascii').split('\n')[:-1][1:]
-            used = [int(x.split()[0]) for i, x in enumerate(info)]
-            return free, total, used
-        except (FileNotFoundError, subprocess.CalledProcessError) as e:
-            logger.warning(f'Failed to get GPU memory info: {e}')
-            return [], [], []
+        free, total, used = [], [], []
+        if torch.cuda.is_available():
+            try:
+                command = "nvidia-smi --query-gpu=memory.free --format=csv"
+                info = subprocess.check_output(command.split()).decode('ascii').split('\n')[:-1][1:]
+                free = [int(x.split()[0]) for i, x in enumerate(info)]
+                command = "nvidia-smi --query-gpu=memory.total --format=csv"
+                info = subprocess.check_output(command.split()).decode('ascii').split('\n')[:-1][1:]
+                total = [int(x.split()[0]) for i, x in enumerate(info)]
+                command = "nvidia-smi --query-gpu=memory.used --format=csv"
+                info = subprocess.check_output(command.split()).decode('ascii').split('\n')[:-1][1:]
+                used = [int(x.split()[0]) for i, x in enumerate(info)]
+            except (FileNotFoundError, subprocess.CalledProcessError) as e:
+                logger.warning(f'Failed to get GPU memory info: {e}')
+                free, total, used = [], [], []
+        return free, total, used
 
     @staticmethod
     def progress_update(progress, message):
