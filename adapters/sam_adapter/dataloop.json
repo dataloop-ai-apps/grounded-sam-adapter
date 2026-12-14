@@ -10,7 +10,7 @@
       "Category": "Model",
       "Computer Vision": "Object Detection",
       "Media Type": ["Image"],
-      "Deployed By": "DDOE"
+      "Deployed By": "Dataloop"
     },
     "components": {
       "computeConfigs": [
